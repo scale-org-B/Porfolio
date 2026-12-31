@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "Portfolio/package.json",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "portfolio-frontend/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/Portfolio/server.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/portfolio-frontend/$1"
+    }
+  ]
+}
